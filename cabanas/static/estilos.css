@@ -1,0 +1,23 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:system-ui,sans-serif;background:#f1f4f0;color:#1f2a22}
+header{background:#245c43;color:#fff;padding:12px 24px;display:flex;justify-content:space-between;align-items:center}
+h1{font-size:1.4rem;margin:0}h2{font-size:1.1rem;margin-top:0}
+main{max-width:1000px;margin:auto;padding:16px}
+#panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;align-items:start}
+.caja{background:#fff;padding:20px;border-radius:10px;box-shadow:0 1px 5px #0002}
+.acceso{max-width:360px;margin:40px auto}
+button.enlace{background:none;color:#245c43;padding:0;text-decoration:underline}
+.ancha{grid-column:1/-1;min-width:0}
+label{display:block;margin-bottom:10px;font-size:.9rem}
+input,select{display:block;width:100%;padding:8px;margin-top:4px;border:1px solid #bbc6bd;border-radius:6px;font:inherit}
+button{background:#2f7a58;color:#fff;border:0;border-radius:6px;padding:9px 16px;cursor:pointer;font:inherit}
+header button{border:1px solid #fff}
+button.anular{background:#a83a32;padding:5px 10px}
+.tabla{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:8px;border-bottom:1px solid #dde3de}
+#mensaje:not(:empty){padding:10px;border-radius:6px;background:#dff0e4}
+#mensaje.error:not(:empty){background:#f8dedc}
+.detalle{background:#eef4ef;border-radius:6px;padding:10px;margin:0 0 10px;font-size:.85rem;overflow-wrap:anywhere}
+.detalle dt{font-weight:600}.detalle dd{margin:0 0 4px}
