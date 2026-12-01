@@ -2,15 +2,23 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Registro de Cabañas</title>
+<title>Litoral Stay</title>
 <link rel="stylesheet" href="/static/estilos.css">
 </head>
-<body>
-<header><h1>Registro de Cabañas</h1><div><span id="quien"></span> <button id="salir" hidden>Cerrar sesión</button></div></header>
+<body class="sin-sesion">
+<header>
+  <div class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16 16 5l13 11M7 14v13h18V14M13 27v-8h6v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Litoral Stay</h1></div>
+  <nav id="menu" aria-label="Secciones" hidden>
+    <button type="button" data-vista="reservas">Reservas</button>
+    <button type="button" data-vista="cabanas" data-admin hidden>Cabañas</button>
+    <button type="button" data-vista="usuarios" data-admin hidden>Usuarios y roles</button>
+  </nav>
+  <div id="cuenta"><span id="quien"></span><button type="button" id="salir" hidden>Cerrar sesión</button></div>
+</header>
 <main>
 <p id="mensaje" role="status"></p>
 
-<form id="login" class="caja acceso" hidden>
+<form method="post" id="login" class="caja acceso" hidden>
   <h2>Iniciar sesión</h2>
   <label>Usuario, correo o teléfono<input name="usuario" required maxlength="120" autocomplete="username"></label>
   <label>Contraseña<input name="clave" type="password" required maxlength="128" autocomplete="current-password"></label>
@@ -19,7 +27,7 @@
     <p>¿No tienes cuenta? <button type="button" id="irRegistro" class="enlace">Crear cuenta</button></p>
   </form>
 
-<form id="registro" class="caja acceso" hidden>
+<form method="post" id="registro" class="caja acceso" hidden>
     <h2>Crear cuenta</h2>
     <label>Usuario (sin espacios ni tildes)<input name="usuario" required maxlength="40" pattern="(?=.*[A-Za-z])[A-Za-z0-9_.\-]+" autocomplete="username"></label>
     <label>Correo electrónico<input name="correo" type="email" required maxlength="120"></label>
@@ -31,7 +39,7 @@
     <p>¿Ya tienes cuenta? <button type="button" id="irLogin" class="enlace">Iniciar sesión</button></p>
 </form>
 
-<form id="recuperar" class="caja acceso" hidden>
+<form method="post" id="recuperar" class="caja acceso" hidden>
   <h2>Recuperar contraseña</h2>
   <p>Pide un código de recuperación al administrador. Si eres el administrador y no puedes entrar, genéralo en la terminal (revisa el README).</p>
   <label>Usuario, correo o teléfono<input name="usuario" required maxlength="120" autocomplete="username"></label>
@@ -43,21 +51,35 @@
 </form>
 
 <div id="panel" hidden>
-  <form id="fReserva" class="caja">
-    <h2>Nueva reserva</h2>
+<div class="vista" id="vista-reservas">
+  <h2>Reservas</h2>
+  <form method="post" id="fReserva" class="caja">
+    <h3>Nueva reserva</h3>
+    <div class="campos">
     <label>Cabaña<select name="cabana_id" required></select></label>
-    <dl id="detalle" class="detalle" hidden></dl>
     <label>Nombre del huésped<input name="huesped" required maxlength="80"></label>
     <label>Teléfono<input name="telefono" required pattern="\+?[0-9 ]{8,20}" placeholder="+56 9 1234 5678"></label>
     <label>Correo electrónico<input name="correo" type="email" required maxlength="120" placeholder="nombre@correo.cl"></label>
     <label>Personas<select name="personas" required></select></label>
     <label>Entrada<input name="entrada" type="date" required></label>
     <label>Salida<input name="salida" type="date" required></label>
+    </div>
+    <dl id="detalle" class="detalle" hidden></dl>
     <button>Guardar reserva</button>
   </form>
-
-  <form id="fCabana" class="caja" data-admin hidden>
-    <h2>Cabañas</h2>
+  <section class="caja">
+    <h3>Reservas registradas</h3>
+    <div class="tabla"><table>
+      <thead><tr><th>Cabaña</th><th>Huésped</th><th>Teléfono</th><th>Correo</th><th>Personas</th><th>Entrada</th><th>Salida</th><th>Total</th><th></th></tr></thead>
+      <tbody id="reservas"></tbody>
+    </table></div>
+  </section>
+</div>
+<div class="vista" id="vista-cabanas" hidden>
+  <h2>Cabañas</h2>
+  <form method="post" id="fCabana" class="caja">
+    <h3>Datos de la cabaña</h3>
+    <div class="campos">
     <label>Agregar o editar<select name="id"></select></label>
     <label>Número de cabaña<input name="numero" type="number" min="1" max="999" required></label>
     <label>Capacidad<input name="capacidad" type="number" min="1" max="30" required></label>
@@ -67,24 +89,20 @@
     <label>Baños<input name="banos" type="number" min="1" max="20" required></label>
     <label>Servicios (opcional)<input name="servicios" maxlength="200" placeholder="Wifi, estacionamiento, parrilla"></label>
     <label>Descripción (opcional)<input name="descripcion" maxlength="300"></label>
+    </div>
     <button>Guardar cabaña</button>
   </form>
-
-  <section class="caja ancha" data-admin hidden>
-    <h2>Usuarios y roles</h2>
+</div>
+<div class="vista" id="vista-usuarios" hidden>
+  <h2>Usuarios y roles</h2>
+  <section class="caja">
+    <h3>Cuentas registradas</h3>
     <div class="tabla"><table>
       <thead><tr><th>Usuario</th><th>Correo</th><th>Teléfono</th><th>Rol</th><th>Contraseña</th><th>Cuenta</th></tr></thead>
       <tbody id="usuarios"></tbody>
     </table></div>
   </section>
-
-  <section class="caja ancha">
-    <h2>Reservas</h2>
-    <div class="tabla"><table>
-      <thead><tr><th>Cabaña</th><th>Huésped</th><th>Teléfono</th><th>Correo</th><th>Personas</th><th>Entrada</th><th>Salida</th><th>Total</th><th></th></tr></thead>
-      <tbody id="reservas"></tbody>
-    </table></div>
-  </section>
+</div>
 </div>
 </main>
 <script src="/static/app.js"></script>

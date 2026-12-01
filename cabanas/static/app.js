@@ -8,7 +8,20 @@ function avisar(texto, error = false) {
   $("#mensaje").className = error ? "error" : "";
 }
 
+function verVista(nombre) {
+  for (const v of document.querySelectorAll(".vista")) v.hidden = v.id !== "vista-" + nombre;
+  for (const b of document.querySelectorAll("#menu button")) {
+    if (b.dataset.vista === nombre) b.setAttribute("aria-current", "page");
+    else b.removeAttribute("aria-current");
+  }
+}
+document.querySelectorAll("#menu button").forEach(b =>
+  b.onclick = () => { avisar(""); verVista(b.dataset.vista); });
+
 function mostrar(conSesion) {
+  document.body.classList.toggle("sin-sesion", !conSesion);
+  $("#menu").hidden = !conSesion;
+  if (!conSesion) verVista("reservas");
   $("#login").hidden = conSesion;
   $("#registro").hidden = $("#recuperar").hidden = true;
   $("#panel").hidden = $("#salir").hidden = !conSesion;
@@ -79,6 +92,8 @@ async function cargar() {
   const esAdmin = yo.rol === "admin";
   $("#quien").textContent = `${yo.usuario} (${esAdmin ? "Administrador" : "Recepcionista"})`;
   document.querySelectorAll("[data-admin]").forEach(e => e.hidden = !esAdmin);
+  const actual = document.querySelector("#menu [aria-current]");
+  verVista(actual && !actual.hidden ? actual.dataset.vista : "reservas");
   $("#usuarios").replaceChildren(...(esAdmin ? (await api("usuarios")).map(filaUsuario) : []));
   const [cabanas, reservas] = await Promise.all([api("cabanas"), api("reservas")]);
   const opciones = cabanas.map(c =>
@@ -127,11 +142,13 @@ function mostrarDetalle() {
   $("#detalle").hidden = !c;
   const datos = c ? [["Número de cabaña", numeroDe(c)], ["Ubicación", c.ubicacion], ["Habitaciones", c.habitaciones],
     ["Baños", c.banos], ["Servicios", c.servicios], ["Descripción", c.descripcion]] : [];
-  $("#detalle").replaceChildren(...datos.flatMap(([titulo, valor]) => {
+  $("#detalle").replaceChildren(...datos.map(([titulo, valor]) => {
     const dt = document.createElement("dt"), dd = document.createElement("dd");
     dt.textContent = titulo;
     dd.textContent = valor || "Sin datos";
-    return [dt, dd];
+    const grupo = document.createElement("div");
+    grupo.append(dt, dd);
+    return grupo;
   }));
 }
 $("[name=cabana_id]").onchange = mostrarDetalle;

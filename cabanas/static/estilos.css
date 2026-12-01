@@ -1,23 +1,82 @@
+:root{--pino:#15332f;--mar:#1d6a72;--mar-oscuro:#145259;--fondo:#f2f4f5;--blanco:#fff;--texto:#1c2628;--suave:#5b6a6e;--linea:#d9e0e2;--peligro:#a43a32}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;font-family:system-ui,sans-serif;background:#f1f4f0;color:#1f2a22}
-header{background:#245c43;color:#fff;padding:12px 24px;display:flex;justify-content:space-between;align-items:center}
-h1{font-size:1.4rem;margin:0}h2{font-size:1.1rem;margin-top:0}
-main{max-width:1000px;margin:auto;padding:16px}
-#panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;align-items:start}
-.caja{background:#fff;padding:20px;border-radius:10px;box-shadow:0 1px 5px #0002}
-.acceso{max-width:360px;margin:40px auto}
-button.enlace{background:none;color:#245c43;padding:0;text-decoration:underline}
-.ancha{grid-column:1/-1;min-width:0}
-label{display:block;margin-bottom:10px;font-size:.9rem}
-input,select{display:block;width:100%;padding:8px;margin-top:4px;border:1px solid #bbc6bd;border-radius:6px;font:inherit}
-button{background:#2f7a58;color:#fff;border:0;border-radius:6px;padding:9px 16px;cursor:pointer;font:inherit}
-header button{border:1px solid #fff}
-button.anular{background:#a83a32;padding:5px 10px}
+body{margin:0;min-height:100vh;display:grid;grid-template-columns:240px minmax(0,1fr);background:var(--fondo);color:var(--texto);font:15px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif}
+
+header{background:var(--pino);color:#fff;display:flex;flex-direction:column;gap:28px;padding:24px 16px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.marca{display:flex;align-items:center;gap:10px;padding:0 8px}
+.logo{width:34px;height:34px;flex:none}
+h1{font-size:1.05rem;line-height:1.25;margin:0}
+h2{font-size:1.65rem;letter-spacing:-.01em;margin:0}
+h3{font-size:1.05rem;margin:0 0 18px}
+nav{display:flex;flex-direction:column;gap:4px}
+nav button{background:none;text-align:left;color:#cfdedb;font-weight:500}
+nav button:hover{background:#ffffff14}
+nav button[aria-current]{background:#ffffff24;color:#fff;font-weight:600}
+#cuenta{margin-top:auto;border-top:1px solid #ffffff2e;padding:16px 8px 0;font-size:.85rem;overflow-wrap:anywhere}
+#salir{display:block;width:100%;margin-top:10px;background:none;border:1px solid #ffffff66}
+#salir:hover{background:#ffffff14}
+
+main{padding:28px clamp(16px,3vw,40px);width:100%;max-width:1280px;min-width:0}
+.vista{display:flex;flex-direction:column;gap:20px}
+.caja{background:var(--blanco);border:1px solid var(--linea);border-radius:10px;padding:24px;min-width:0}
+.campos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:0 18px}
+
+label{display:block;margin-bottom:14px;font-size:.87rem;font-weight:600}
+input,select{display:block;width:100%;height:42px;padding:8px 11px;margin-top:5px;border:1px solid #b9c5c8;border-radius:6px;background:#fff;color:var(--texto);font:inherit;font-weight:400}
+input:hover,select:hover{border-color:#869a9f}
+:focus-visible{outline:3px solid #4aa3ad;outline-offset:1px}
+
+button{background:var(--mar);color:#fff;border:0;border-radius:6px;padding:10px 18px;cursor:pointer;font:inherit;font-weight:600}
+button:hover{background:var(--mar-oscuro)}
+button.anular{background:#fff;color:var(--peligro);border:1px solid #d9aaa6;padding:6px 12px}
+button.anular:hover{background:#fbeceb}
+button.enlace{background:none;color:var(--mar);padding:0;text-decoration:underline}
+
+.detalle{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px 18px;background:#eef4f5;border-radius:8px;padding:14px 16px;margin:4px 0 18px;font-size:.87rem;overflow-wrap:anywhere}
+.detalle dt{color:var(--suave);font-size:.78rem}
+.detalle dd{margin:0;font-weight:600}
+
 .tabla{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:.9rem}
-th,td{text-align:left;padding:8px;border-bottom:1px solid #dde3de}
-#mensaje:not(:empty){padding:10px;border-radius:6px;background:#dff0e4}
-#mensaje.error:not(:empty){background:#f8dedc}
-.detalle{background:#eef4ef;border-radius:6px;padding:10px;margin:0 0 10px;font-size:.85rem;overflow-wrap:anywhere}
-.detalle dt{font-weight:600}.detalle dd{margin:0 0 4px}
+table{width:100%;border-collapse:collapse;font-size:.83rem;font-variant-numeric:tabular-nums}
+th{color:var(--suave);font-size:.8rem;font-weight:600;border-bottom:2px solid var(--linea)}
+th,td{text-align:left;padding:11px 6px;vertical-align:middle}
+td{border-bottom:1px solid var(--linea)}
+#reservas td:nth-child(3),#reservas td:nth-child(n+5),#reservas td:first-child{white-space:nowrap}
+tbody tr:hover{background:#f6f9f9}
+td select{height:36px;margin:0;padding:4px 8px;min-width:140px}
+td button{white-space:nowrap;padding:6px 12px}
+.tabla:has(#reservas:empty)::after{content:"Aún no hay reservas. Registra la primera con el formulario.";display:block;text-align:center;color:var(--suave);padding:28px 12px}
+
+#mensaje{margin:0}
+#mensaje:not(:empty){padding:12px 16px;margin-bottom:18px;border:1px solid #a9d3bb;border-radius:8px;background:#e6f4ec;color:#17492d}
+#mensaje.error:not(:empty){border-color:#e3b4b0;background:#fbeceb;color:#7d251f}
+
+/* Pantallas de ingreso */
+body.sin-sesion{grid-template-columns:minmax(260px,5fr) 7fr}
+.sin-sesion header{justify-content:center;align-items:center;text-align:center;padding:40px}
+.sin-sesion .marca{flex-direction:column;gap:18px}
+.sin-sesion .logo{width:96px;height:96px}
+.sin-sesion h1{font-size:2.1rem;max-width:12ch}
+.sin-sesion #cuenta{display:none}
+.sin-sesion main{align-self:center;justify-self:center;max-width:480px;padding:32px 16px}
+.acceso{padding:32px}
+.acceso h2{font-size:1.4rem;margin-bottom:20px}
+.acceso>button{width:100%;margin-top:6px}
+.acceso p{margin:16px 0 0;font-size:.9rem}
+
+@media (max-width:760px){
+  body,body.sin-sesion{display:block}
+  header{position:static;height:auto;gap:14px;padding:16px}
+  nav{flex-direction:row;overflow-x:auto}
+  nav button{white-space:nowrap;padding:8px 12px}
+  #cuenta{margin:0;padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  #salir{width:auto;margin:0;padding:6px 12px}
+  .sin-sesion header{padding:22px 16px}
+  .sin-sesion .marca{flex-direction:row;gap:12px}
+  .sin-sesion .logo{width:40px;height:40px}
+  .sin-sesion h1{font-size:1.25rem;max-width:none}
+  .sin-sesion main{margin:0 auto}
+  main{padding:20px 16px}
+  .caja{padding:18px}
+}
