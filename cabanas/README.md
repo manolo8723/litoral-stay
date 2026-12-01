@@ -1,4 +1,4 @@
-# Registro de Cabañas
+# Litoral Stay
 
 Frontend: HTML, CSS y JavaScript. Backend: Python (Flask). Base de datos: SQLite.
 
@@ -69,6 +69,14 @@ Inicio de sesión, registro de cabañas, reservas con cálculo del total, contro
 - Bloqueo temporal tras 5 intentos de login fallidos (en memoria, por IP)
 - Validación de datos en el servidor
 - Transacción que impide reservas simultáneas sobre las mismas fechas
+
+## Revisión con OWASP ZAP
+- El servidor no muestra las versiones de Werkzeug ni de Python en la cabecera `Server`.
+- Los formularios usan `method="post"`, para que sus datos no queden en la URL si falla JavaScript.
+- Además (revisión propia, no es una alerta de ZAP): cerrar sesión invalida la cookie en el servidor
+  y cierra las sesiones de esa cuenta en todos los dispositivos.
+
+Un escaneo automático no demuestra que la aplicación esté libre de vulnerabilidades.
 
 ## Antes de publicar en internet
 `python app.py` es solo para uso local. En la nube usa un servidor WSGI (ej. gunicorn "app:create_app()"),

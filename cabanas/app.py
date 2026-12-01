@@ -10,6 +10,7 @@ from functools import wraps
 
 from flask import Flask, g, jsonify, request, session
 from werkzeug.security import check_password_hash, generate_password_hash
+from werkzeug.serving import WSGIRequestHandler
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 
@@ -374,6 +375,8 @@ def create_app(ruta_db=None):
     @app.post("/api/logout")
     @protegido
     def logout():
+        # Una copia de la cookie deja de servir después de cerrar sesión
+        db().execute("UPDATE usuarios SET version = version + 1 WHERE id = ?", (g.usuario["id"],))
         session.clear()
         return "", 204
 
@@ -571,4 +574,6 @@ def create_app(ruta_db=None):
 if __name__ == "__main__":
     aplicacion = create_app()
     cargar_cabanas_iniciales(aplicacion.config["DB"])
+    # La cabecera "Server" no revela las versiones de Werkzeug ni de Python
+    WSGIRequestHandler.version_string = lambda self: "LitoralStay"
     aplicacion.run(host="127.0.0.1", port=5000, debug=False)
